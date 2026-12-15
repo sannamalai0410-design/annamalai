@@ -1,0 +1,23 @@
+import { test, expect } from '@playwright/test';
+test.describe('HomePage Test Cases', () => {
+  test.beforeAll(async () => {
+    console.log('Before All: Starting HomePage Tests');
+  });
+  test.beforeEach(async ({ page }) => {
+    await page.goto('https://www.google.com');
+    console.log('Before Each: Opened HomePage');
+  });
+   test('Verify HomePage Title', async ({ page }) => {
+    await expect(page).toHaveTitle(/Google/);
+  });
+test('Verify Google Search Box', async ({ page }) => {
+    await expect(page.locator('textarea[name="q"]')).toBeVisible();
+  });
+  test.afterEach(async () => {
+    console.log('After Each: Test Completed');
+  });
+  test.afterAll(async () => {
+    console.log('After All: HomePage Tests Completed');
+  });
+
+});
