@@ -1,0 +1,11 @@
+1.Test Tags are used to group and organize test cases based on categories like Sanity, Smoke, Regression, etc.
+We can run specific test cases using tags.
+test('Login Test', { tag: '@sanity' }, async ({ page }) => {
+    await page.goto('https://example.com');
+});
+test('Home Test', { tag: '@smoke' }, async ({ page }) => {
+    await page.goto('https://example.com');
+});
+
+2.npx playwright test --list --grep "@sanity"
+3.npx playwright test --grep "@sanity|@smoke"
