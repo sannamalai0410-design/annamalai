@@ -1,0 +1,6 @@
+let firstName = "annamalai";
+let lastName = "s";
+
+let fullName = firstName + " " + lastName;
+
+console.log(fullName);
