@@ -1,0 +1,7 @@
+const { test, expect } = require('@playwright/test');
+test('Text Box Automation', async ({ page }) => {
+await page.goto('https://www.tutorialspoint.com/selenium/practice/text-box.php');
+await page.locator('#fullname').fill('Sanjay');
+await page.locator('#password').fill('Sanjay@123');
+ await page.getByRole('button', { name: 'Submit' }).click();
+});
